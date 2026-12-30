@@ -4,5 +4,5 @@
 // offer the download on both. The file has to be public, and the app signed and notarized: macOS blocks it on other computers without that.
 export const desktop: { version: string; download: string } = {
   version: '0.1.0',
-  download: '',
+  download: 'https://github.com/estruyf/frontmatter-desktop/releases/latest',
 };
