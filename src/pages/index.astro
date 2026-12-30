@@ -1,6 +1,7 @@
 ---
 import MarketingLayout from '../layouts/MarketingLayout.astro';
 import IconVSCode from '../components/marketing/IconVSCode.astro';
+import { desktop } from '../data/desktop';
 
 const INSTALL = 'vscode:extension/eliostruyf.vscode-front-matter';
 const SPONSOR = 'https://github.com/sponsors/estruyf';
@@ -88,6 +89,21 @@ try {
       <div class="cta-image">
         <img src="/assets/homepage/content-dashboard.webp" alt="Front Matter - Headless CMS - Content Dashboard" loading="eager" width="1256" height="785" />
       </div>
+    </div>
+  </section>
+
+  <!-- Desktop app -->
+  <section class="section section-tint">
+    <div class="container app-news">
+      <div>
+        <p class="app-status">{desktop.download ? 'New: an early version for Mac' : 'Coming soon for Mac'}</p>
+        <h2>Front Matter gets its own app</h2>
+        <p>Write, preview and publish your site without VS Code. The desktop app reads the same settings as the extension, so you can use both on one site.</p>
+        <a class="btn btn-primary" href="/desktop">{desktop.download ? 'Get the desktop app' : 'See the desktop app'}</a>
+      </div>
+      <a href="/desktop" tabindex="-1" aria-hidden="true">
+        <img src="/assets/desktop/pages.webp" alt="" width="2040" height="1275" loading="lazy" />
+      </a>
     </div>
   </section>
 
@@ -212,9 +228,15 @@ try {
   .cta-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
   .cta-image img { border-radius: 0.75rem; box-shadow: 0 20px 60px rgba(0,0,0,0.45); }
 
+  /* Desktop app */
+  .app-news { display: grid; grid-template-columns: 2fr 3fr; gap: 3rem; align-items: center; }
+  .app-news h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 800; line-height: 1.15; margin: 0 0 1rem; text-wrap: balance; }
+  .app-news p { color: var(--whisper-700); margin: 0 0 1.75rem; }
+  .app-news .app-status { color: var(--teal-300); font-weight: 600; margin: 0 0 0.5rem; }
+  .app-news img { display: block; border: 1px solid var(--vulcan-100); border-radius: 0.75rem; }
+
   /* Promo video — silent, so `muted` only lets browsers play it inline.
      `aspect-ratio` holds its space before the poster loads. */
-  .promo { padding-top: 1rem; }
   .promo-video { display: block; width: 100%; max-width: 64rem; height: auto; aspect-ratio: 16 / 9; margin: 0 auto; border-radius: 0.75rem; box-shadow: 0 20px 60px rgba(0,0,0,0.45); background: var(--vulcan-300); }
   .promo-more { text-align: center; color: var(--whisper-700); margin: 1.25rem 0 0; }
   .promo-more a { color: var(--teal-300); }
@@ -255,7 +277,7 @@ try {
   .review-card blockquote { margin: 0; color: var(--whisper-700); font-size: 0.95rem; }
 
   @media (max-width: 60rem) {
-    .cta-grid, .hero-grid, .hero-grid.reverse { grid-template-columns: 1fr; }
+    .cta-grid, .app-news, .hero-grid, .hero-grid.reverse { grid-template-columns: 1fr; }
     .hero-grid.reverse .hero-copy { order: 0; }
     .feature-grid, .review-grid { grid-template-columns: 1fr; }
   }

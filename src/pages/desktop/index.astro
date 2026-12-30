@@ -1,0 +1,152 @@
+---
+import MarketingLayout from '../../layouts/MarketingLayout.astro';
+import IconBluesky from '../../components/marketing/IconBluesky.astro';
+import IconX from '../../components/marketing/IconX.astro';
+import IconGitHub from '../../components/marketing/IconGitHub.astro';
+import { desktop } from '../../data/desktop';
+
+const BLUESKY = 'https://bsky.app/profile/eliostruyf.com';
+const X = 'https://x.com/eliostruyf';
+const ISSUES = 'https://github.com/estruyf/vscode-front-matter/issues';
+const released = desktop.download !== '';
+
+const screens = [
+  {
+    title: 'Write next to the result',
+    body: 'The text is on the left and how it reads is on the right. Switch to your own site to see the page with your theme, including changes you have not saved yet. Title, tags, dates and cover image are fields in a form.',
+    img: 'preview',
+    alt: 'The editor with a page on the left and a preview of it on the right',
+  },
+  {
+    title: 'See what changes before it goes online',
+    body: 'Saving keeps your work on your computer. When you are ready, the publish screen shows which pages changed and which words. Pick the ones to publish, and the app takes care of the commit and the push.',
+    img: 'publish',
+    alt: 'The publish screen, with one changed page and the added sentence marked in green',
+  },
+  {
+    title: 'Plan your posts on a calendar',
+    body: 'Look back at what you published and when, and give a waiting draft a day of its own.',
+    img: 'calendar',
+    alt: 'The calendar for one month, with published posts and a draft on their dates',
+  },
+];
+
+const more = [
+  { title: 'Media', body: 'Upload, crop and rename images, write their alt text, and see which pages use them.' },
+  { title: 'Page check', body: 'Finds empty required fields, broken links, missing images and titles that are too long for search engines.' },
+  { title: 'History', body: 'See every published version of a page, compare it with today, and go back to it.' },
+  { title: 'Snippets and site data', body: 'Reuse blocks of text, and edit data files through a form.' },
+  { title: 'Languages', body: 'See which languages each page is in and which translations are still missing.' },
+  { title: 'AI, if you want it', body: 'Works with an AI command-line tool you already have, such as GitHub Copilot CLI. It asks for no API key, and you accept or refuse each change to your text.' },
+];
+
+const questions = [
+  { q: 'Do I still need VS Code?', a: 'No. The app has its own editor, settings and publish screen. The extension stays, and you can use both on the same site.' },
+  { q: 'Does it work with my current Front Matter setup?', a: 'Yes. It reads the same frontmatter.json as the extension. If your site has no settings yet, the app looks at the folder and helps you make them.' },
+  { q: 'Where is my content stored?', a: 'In the folder of your site, as the same Markdown files. You need no Front Matter account, and content goes to your own Git repository when you publish. If you use an AI tool, the text you ask about goes to the company behind that tool.' },
+  { q: 'What do I need on my computer?', a: 'A Mac with Apple silicon and macOS 13 or later. Publishing needs Git, and showing your own site needs Node.js or whatever your site is built with. On first start the app checks for Git and Node.js and helps you get what is missing.' },
+  { q: 'What is not there yet?', a: 'There is no Windows, Linux or Intel Mac version, and the app does not update itself. In pages with TOML or JSON front matter you can edit the text, but not the fields.' },
+];
+---
+<MarketingLayout
+  title="Desktop app for your Markdown site"
+  description="Write, preview and publish your static site from a Mac app. It uses the same settings as the Front Matter extension, and you do not need VS Code."
+  image="/assets/desktop/social.png"
+  showGetStarted={false}
+>
+  <section class="intro">
+    <div class="container">
+      <p class="status">{released ? `Early version ${desktop.version} for Mac` : 'Coming soon for Mac'}</p>
+      <h1>Front Matter, <span class="gradient-text">in its own app</span></h1>
+      <p class="lead">Write, preview and publish your Markdown site without opening a code editor. Your content stays in files on your computer.</p>
+      <div class="actions">
+        {released ? (
+          <>
+            <a class="btn btn-primary" href={desktop.download}>Download for Mac</a>
+            <a class="btn btn-secondary" href={ISSUES} target="_blank" rel="noopener"><IconGitHub /> Give feedback</a>
+          </>
+        ) : (
+          <>
+            <a class="btn btn-primary" href={BLUESKY} target="_blank" rel="noopener"><IconBluesky /> Follow on Bluesky</a>
+            <a class="btn btn-secondary" href={X} target="_blank" rel="noopener"><IconX /> Follow on X</a>
+          </>
+        )}
+      </div>
+      <p class="needs">{!released && 'Elio Struyf posts there when it is ready. '}For Apple silicon, macOS 13 or later</p>
+      <img class="shot" src="/assets/desktop/pages.webp" alt="The pages of a bakery blog in the app, shown as cards with a cover image, tags and status" width="2040" height="1275" />
+    </div>
+  </section>
+
+  {screens.map((s, i) => (
+    <section class:list={['section', i % 2 === 0 && 'section-tint']}>
+      <div class="container screen">
+        <div class="screen-copy">
+          <h2>{s.title}</h2>
+          <p>{s.body}</p>
+        </div>
+        <img class="shot" src={`/assets/desktop/${s.img}.webp`} alt={s.alt} width="2040" height="1275" loading="lazy" />
+      </div>
+    </section>
+  ))}
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Also in the app</h2>
+      <dl class="more">
+        {more.map((m) => (
+          <div>
+            <dt>{m.title}</dt>
+            <dd>{m.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="container questions">
+      <h2 class="section-title">Before you try it</h2>
+      <p class="section-lead">This is a first version. Keep your site in Git, so you can always go back.</p>
+      {questions.map(({ q, a }) => (
+        <details>
+          <summary>{q}</summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</MarketingLayout>
+
+<style>
+  .intro { padding: 4.5rem 0 4rem; text-align: center; }
+  .intro h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 800; line-height: 1.1; margin: 0 0 1.25rem; text-wrap: balance; }
+  .status { color: var(--teal-300); font-weight: 600; margin: 0 0 0.75rem; }
+  .lead { color: var(--whisper-700); font-size: 1.2rem; max-width: 38rem; margin: 0 auto 2rem; text-wrap: pretty; }
+  .actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+  .needs { color: var(--whisper-900); font-size: 0.9rem; margin: 1rem 0 3rem; }
+  .shot { display: block; width: 100%; border: 1px solid var(--vulcan-100); border-radius: 0.75rem; }
+
+  .screen { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; align-items: center; }
+  .screen h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; line-height: 1.2; margin: 0 0 1rem; text-wrap: balance; }
+  .screen p { color: var(--whisper-700); margin: 0; }
+
+  .more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 3rem; margin: 2.5rem 0 0; }
+  .more dt { font-weight: 700; font-size: 1.1rem; margin-bottom: 0.4rem; }
+  .more dd { color: var(--whisper-700); margin: 0; }
+
+  .questions { max-width: 48rem; }
+  details { border-top: 1px solid var(--vulcan-100); }
+  details:last-child { border-bottom: 1px solid var(--vulcan-100); }
+  summary { cursor: pointer; font-weight: 600; padding: 1.1rem 0; }
+  summary:focus-visible { outline: 2px solid var(--teal-300); outline-offset: 2px; }
+  details p { color: var(--whisper-700); margin: 0; padding: 0 0 1.25rem; }
+
+  @media (max-width: 60rem) {
+    .screen { grid-template-columns: 1fr; gap: 1.75rem; }
+    .more { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 40rem) {
+    .intro { padding-top: 3rem; }
+    .more { grid-template-columns: 1fr; gap: 1.75rem; }
+  }
+</style>
