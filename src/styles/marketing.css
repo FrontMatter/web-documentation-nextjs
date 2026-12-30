@@ -148,7 +148,7 @@
   color: var(--whisper-500);
 }
 .mkt-logo img {
-  height: 2rem;
+  height: 2.5rem;
   width: auto;
 }
 .mkt-nav {
@@ -229,8 +229,23 @@
 }
 @media (max-width: 48rem) {
   .mkt-nav a.nav-hide-mobile,
+  .mkt-social, /* also in the footer */
   .mkt-star {
     display: none;
+  }
+}
+
+/* On a phone only the logo is seen; its name stays for screen readers. */
+@media (max-width: 30rem) {
+  .mkt-nav a {
+    white-space: nowrap;
+  }
+  .mkt-logo span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 

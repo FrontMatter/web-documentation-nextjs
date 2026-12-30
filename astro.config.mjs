@@ -32,8 +32,8 @@ export default defineConfig({
       favicon: '/favicon.ico',
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/estruyf/vscode-front-matter' },
-        { icon: 'discord', label: 'Discord', href: 'https://discord.gg/JBVtNMsJFB' },
-        { icon: 'blueSky', label: 'Bluesky', href: 'https://bsky.app/profile/did:plc:5bb7t7bwr53rrku6vr7osqy2' },
+        { icon: 'blueSky', label: 'Elio Struyf on Bluesky', href: 'https://bsky.app/profile/eliostruyf.com' },
+        { icon: 'x.com', label: 'Elio Struyf on X', href: 'https://x.com/eliostruyf' },
       ],
       editLink: { baseUrl: `${GITHUB_DOCS}/edit/main/` },
       lastUpdated: true,
@@ -45,6 +45,7 @@ export default defineConfig({
       },
       sidebar: [
         ...buildSidebar(),
+        { label: 'Desktop app', link: '/desktop' },
         { label: 'Changelog', link: '/updates' },
         { label: 'Support', link: 'https://github.com/sponsors/estruyf', attrs: { target: '_blank' } },
       ],
